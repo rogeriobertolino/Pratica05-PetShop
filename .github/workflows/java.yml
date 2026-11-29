@@ -1,0 +1,25 @@
+name: Pipeline Java - Pet Shop
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  executar-java:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compilar
+        run: javac -encoding UTF-8 Main.java Pet.java
+
+      - name: Executar
+        run: java -Dstdout.encoding=UTF-8 Main
